@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khipu - Panel de Control</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="icon" type="image/png" href="favicon.png"/>
+</head>
+<body>
+    <!-- Pantalla de Login -->
+    <div id="loginScreen" class="screen">
+        <div class="container">
+            <div class="card">
+                <h1 class="logo">🔐 Khipu</h1>
+                <p class="subtitle">Panel de Control Remoto</p>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            required
+                            placeholder="tu@email.com"
+                            autocomplete="email"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input
+                            type="password"
+                            id="password"
+                            required
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="loginBtn">
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+                <div id="loginError" class="error-message" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla del Dashboard -->
+    <div id="dashboardScreen" class="screen" style="display: none;">
+        <div class="container">
+            <div class="header">
+                <h1>🔐 Khipu - Panel de Control</h1>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                    <button class="btn btn-secondary" id="logoutBtn">Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>ℹ️ Instrucciones:</strong> Usa los botones para bloquear o desbloquear tus dispositivos remotamente.
+                El comando se envía instantáneamente a través de Firestore.
+            </div>
+
+            <div id="loadingDevices" class="loading">
+                <div class="spinner"></div>
+                <p>Cargando dispositivos...</p>
+            </div>
+
+            <div id="devicesContainer" style="display: none;">
+                <h2>Tus Dispositivos Registrados</h2>
+                <div id="devicesList"></div>
+                <div id="noDevices" style="display: none;" class="alert alert-warning">
+                    <strong>⚠️ No tienes dispositivos registrados</strong><br>
+                    Descarga la app Khipu en tu smartphone y regístrate con esta cuenta.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <!-- Dashboard Logic -->
+    <script src="dashboard.js"></script>
+</body>
+</html>
